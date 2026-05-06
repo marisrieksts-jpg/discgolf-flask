@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% block title %}{% if forma %}{{ forma }} - {% endif %}Veikals - DiscGolf LV{% endblock %}
+{% block content %}
+
+
+{% if forma == 'disks' %}
+<h1>📝 {{ 'Pievienot disku' if not produkts else 'Rediģēt disku' }}</h1>
+<form method="post" class="form-box">
+    <div class="row">
+        <div class="fg">
+            <label>Nosaukums *</label>
+            <input type="text" name="name" value="{{ produkts.name if produkts else '' }}" required placeholder="piem. Destroyer">
+        </div>
+        <div class="fg">
+            <label>Tips *</label>
+            <select name="type" required>
+                <option value="Distance Driver" {% if produkts and produkts.type == 'Distance Driver' %}selected{% endif %}>Tāluma Drivers</option>
+                <option value="Fairway Driver" {% if produkts and produkts.type == 'Fairway Driver' %}selected{% endif %}>Fairway Drivers</option>
+                <option value="Midrange" {% if produkts and produkts.type == 'Midrange' %}selected{% endif %}>Midrange</option>
+                <option value="Putter" {% if produkts and produkts.type == 'Putter' %}selected{% endif %}>Putteris</option>
+            </select>
+        </div>
+    </div>
+    <div class="fg">
+        <label>Ražotājs</label>
+        <select name="manufacturer_id">
+            <option value="">— nav —</option>
+            {% for r in visi_razotaji %}
+            <option value="{{ r.id }}" {% if produkts and produkts.manufacturer_id == r.id %}selected{% endif %}>{{ r.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    
+    <div class="row">
+        <div class="fg"><label>Ātrums</label><input type="number" name="speed" value="{{ produkts.speed if produkts and produkts.speed else '' }}" placeholder="1-14"></div>
+        <div class="fg"><label>Planēšana</label><input type="number" name="glide" value="{{ produkts.glide if produkts and produkts.glide else '' }}" placeholder="1-7"></div>
+        <div class="fg"><label>Pagrieziens</label><input type="number" name="turn" value="{{ produkts.turn if produkts and produkts.turn != None else '' }}" placeholder="-5..1"></div>
+        <div class="fg"><label>Beigu loks</label><input type="number" name="fade" value="{{ produkts.fade if produkts and produkts.fade != None else '' }}" placeholder="0-6"></div>
+    </div>
+    <div class="fg">
+        <label>Cena ($) *</label>
+        <input type="number" step="0.01" name="price" value="{{ produkts.price if produkts else '' }}" required placeholder="19.99">
+    </div>
+    <div class="fg">
+        <label>Apraksts</label>
+        <textarea name="description" rows="3" placeholder="Par šo disku...">{{ produkts.description if produkts and produkts.description else '' }}</textarea>
+    </div>
+    <div class="form-btns">
+        <button type="submit" class="btn btn-green">Saglabāt</button>
+        <a href="/veikals" class="btn btn-out">Atcelt</a>
+    </div>
+</form>
+
+
+{% elif forma == 'razotajs' %}
+<h1>📝 {{ 'Pievienot ražotāju' if not razotajs_obj else 'Rediģēt ražotāju' }}</h1>
+<form method="post" class="form-box">
+    <div class="fg">
+        <label>Nosaukums *</label>
+        <input type="text" name="name" value="{{ razotajs_obj.name if razotajs_obj else '' }}" required placeholder="piem. Innova">
+    </div>
+    <div class="fg">
+        <label>Valsts</label>
+        <input type="text" name="country" value="{{ razotajs_obj.country if razotajs_obj and razotajs_obj.country else '' }}" placeholder="piem. ASV">
+    </div>
+    <div class="form-btns">
+        <button type="submit" class="btn btn-green">Saglabāt</button>
+        <a href="/veikals" class="btn btn-out">Atcelt</a>
+    </div>
+</form>
+
+
+{% else %}
+<div class="page-head">
+    <div>
+        <h1>🛒 Disku veikals</h1>
+        <p>Šeit var apskatīt, pievienot, rediģēt un dzēst diskus</p>
+    </div>
+    <div class="page-btns">
+        <a href="/razotajs/pievienot" class="btn btn-out">+ Ražotājs</a>
+        <a href="/veikals/pievienot" class="btn btn-green">+ Disks</a>
+    </div>
+</div>
+
+
+<div class="filters">
+    <form method="get" action="/veikals">
+        <input type="text" name="search" placeholder="Meklēt..." value="{{ filtres_meklet }}">
+        <select name="type">
+            <option value="">Visi tipi</option>
+            <option value="Distance Driver" {% if filtres_veids == "Distance Driver" %}selected{% endif %}>Tāluma</option>
+            <option value="Fairway Driver" {% if filtres_veids == "Fairway Driver" %}selected{% endif %}>Fairway</option>
+            <option value="Midrange" {% if filtres_veids == "Midrange" %}selected{% endif %}>Midrange</option>
+            <option value="Putter" {% if filtres_veids == "Putter" %}selected{% endif %}>Putteri</option>
+        </select>
+        <select name="manufacturer">
+            <option value="">Visi ražotāji</option>
+            {% for r in visi_razotaji %}
+            <option value="{{ r.id }}" {% if filtres_razotajs == r.id|string %}selected{% endif %}>{{ r.name }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-green btn-sm">Meklēt</button>
+        {% if filtres_meklet or filtres_veids or filtres_razotajs %}
+        <a href="/veikals" class="btn btn-out btn-sm">Notīrīt</a>
+        {% endif %}
+    </form>
+</div>
+
+
+<h3 style="margin-bottom:6px;">Ražotāji:</h3>
+<div class="mfr-chips">
+    {% for r in visi_razotaji %}
+    <div class="mfr-chip">
+        <b>{{ r.name }}</b>
+        {% if r.country %}<span>({{ r.country }})</span>{% endif %}
+        <a href="/razotajs/rediget/{{ r.id }}" title="Rediģēt">✏️</a>
+        <form method="post" action="/razotajs/dzest/{{ r.id }}" style="display:inline" onsubmit="return confirm('Dzēst {{ r.name }}?')">
+            <button type="submit" title="Dzēst">🗑️</button>
+        </form>
+    </div>
+    {% endfor %}
+</div>
+
+
+<h3>Diski ({{ produkti|length }})</h3>
+
+{% if produkti|length == 0 %}
+<div class="empty"> Nav disku. Maini filtrus vai pievieno jaunu.</div>
+{% else %}
+<div class="grid">
+    {% for p in produkti %}
+    <div class="card">
+        <div class="card-head">
+            {% if p.type == "Distance Driver" %}
+                <span class="tag tag-dd">{{ p.type }}</span>
+            {% elif p.type == "Fairway Driver" %}
+                <span class="tag tag-fd">{{ p.type }}</span>
+            {% elif p.type == "Midrange" %}
+                <span class="tag tag-mr">{{ p.type }}</span>
+            {% else %}
+                <span class="tag tag-put">{{ p.type }}</span>
+            {% endif %}
+            <span class="card-price">${{ "%.2f"|format(p.price) }}</span>
+        </div>
+        <div class="card-name">{{ p.name }}</div>
+        <div class="card-mfr">{{ p.manufacturer_name or "—" }}</div>
+        {% if p.description %}
+        <div class="card-desc">{{ p.description[:70] }}{% if p.description|length > 70 %}...{% endif %}</div>
+        {% endif %}
+        {% if p.speed != None %}
+        <div class="flight">
+            <span>⚡{{ p.speed }}</span>
+            <span>🪶{{ p.glide }}</span>
+            <span>↩️{{ p.turn }}</span>
+            <span>⭕{{ p.fade }}</span>
+        </div>
+        {% endif %}
+        <div class="card-actions">
+            <a href="/veikals/rediget/{{ p.id }}" class="btn btn-out btn-sm">✏️</a>
+            <form method="post" action="/veikals/dzest/{{ p.id }}" style="display:inline" onsubmit="return confirm('Dzēst {{ p.name }}?')">
+                <button type="submit" class="btn btn-red btn-sm">🗑️</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% endif %}
+
+{% endblock %}

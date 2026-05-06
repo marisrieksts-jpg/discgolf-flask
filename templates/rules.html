@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% block title %}Noteikumi - MR diski{% endblock %}
+{% block content %}
+
+<h1>📖 Disku golfa noteikumi un pamati</h1>
+<p style="color:#888; margin-bottom:16px;">Viss, kas jāzina, lai sāktu spēlēt disku golfu.</p>
+
+<!-- pamata noteikumi - es sameklēju internetā -->
+<h2 class="sub">🎯 Pamata noteikumi</h2>
+
+<details>
+    <summary>1. Mērķis</summary>
+    <p>Disku golfs ir līdzīgs parastajam golfam, bet ar frizbiju. Spēles mērķis ir pabeigt katru grozu ar pēc iespējas mazāku metienu skaitu. Grozs sākas no sākuma matiena vietas un beidzas ar grozu - paceltu metāla grozu ar ķēdēm.</p>
+    <p>Katrs metiens = 1 "punkts". Par ir paredzamais metienu skaits. Tavs mērķis ir pabeigt katru grozu Par vai zemāk.</p>
+</details>
+
+<details>
+    <summary>2. Pirmais metiens</summary>
+    <p>Katrs grozs sākas no "tee pad" vietas. Atbalsta kājai jāpaliek uz platformas, kamēr disks tiek laists vaļā. Var veikt ieskrējienu, kamēr paliec uz platformas.</p>
+</details>
+
+<details>
+    <summary>3. Metienu secība</summary>
+    <p>Tuvākais disks vienmēr met pirmais. Kad citi met - esi kluss un netraucē. Vienmēr palaid ātrākas grupas garām.</p>
+</details>
+
+<details>
+    <summary>4. Diska vieta</summary>
+    <p>Pēc diska nolaišanās tava vieta ir zem diska. Vari lietot mini marķieri. Metot atbalsta kājai jābūt 30cm aiz vietas.</p>
+</details>
+
+<details>
+    <summary>5. Ārpus laukuma (OB)</summary>
+    <p>OB zonas ir ceļi, ūdens un atzīmētas zonas. Ja disks ir OB, +1 soda punkts un spēlē no vietas kur disks šķērsoja līniju, vai no iepriekšējās vietas ar sodu.</p>
+</details>
+
+<details>
+    <summary>6. Groza pabeigšana</summary>
+    <p>Grozs pabeigts kad disks ir grozā. Rezultāti: Ace = 1 metiens, Birdie = -1, Par = 0, Bogey = +1, Eagle = -2.</p>
+</details>
+
+<details>
+    <summary>7. Etiķete</summary>
+    <ul>
+        <li>Nemet kamēr kāds ir ceļā</li>
+        <li>Esi kluss kamēr citi met</li>
+        <li>Palīdzi citiem meklēt diskus</li>
+        <li>Atstāj trasi tīru</li>
+        <li>Atļauj ātrākiem spēlētājiem paiet garām</li>
+        <li>Nemet atkritumus</li>
+    </ul>
+</details>
+
+
+<h2 class="sub">⚡ Lidojuma skaitļi</h2>
+<p style="color:#888; margin-bottom:10px;">Katram diskam ir 4 skaitļi: ātrums, planēšana, pagrieziens, beigu loks</p>
+
+<div class="flight-cards">
+    <div class="fc fc-speed">
+        <div></div>
+        <h3>Ātrums (1-14)</h3>
+        <small>Pirmais skaitlis</small>
+        <p>Cik ātri disks lido. Ātrākiem diskiem vajag vairāk rokas ātrumu. Iesācējiem jāsāk ar 2-5.</p>
+        <span class="badge bg-g">1-5: iesācējs</span>
+        <span class="badge bg-y">6-9: vidējs</span>
+        <span class="badge bg-r">10-14: pro</span>
+    </div>
+
+    <div class="fc fc-glide">
+        <div></div>
+        <h3>Planēšana (1-7)</h3>
+        <small>Otrais skaitlis</small>
+        <p>Cik ilgi disks paliek gaisā. Lielāks skaitlis = ilgāk gaisā. 5-7 ir labi tālumam.</p>
+        <span class="badge bg-b">1-3: zema</span>
+        <span class="badge bg-b">4-5: vidēja</span>
+        <span class="badge bg-b">6-7: augsta</span>
+    </div>
+
+    <div class="fc fc-turn">
+        <div></div>
+        <h3>Pagrieziens (-5-1)</h3>
+        <small>Trešais skaitlis</small>
+        <p>Vai disks pagriežas pa labi (RHBH metienā). Negatīvs skaitlis = vairāk pa labi.</p>
+        <span class="badge bg-g">-5..-2: nestabils</span>
+        <span class="badge bg-y">-1..0: stabils</span>
+        <span class="badge bg-r">1: Pārāk stabils</span>
+    </div>
+
+    <div class="fc fc-fade">
+        <div></div>
+        <h3>Beigu loks (0-6)</h3>
+        <small>Ceturtais skaitlis</small>
+        <p>Cik disks pagriežas pa kreisi beigās. Lielāks skaitlis = vairāk pa kreisi.</p>
+        <span class="badge bg-g">0-1: taisns</span>
+        <span class="badge bg-y">2-3: vidējs</span>
+        <span class="badge bg-r">4-6: spēcīgs</span>
+    </div>
+</div>
+
+
+<div style="background:#f4f4f0; border:1px solid #ddd; border-radius:6px; padding:12px; margin-bottom:20px;">
+    <h3 style="font-size:13px; margin-bottom:4px;">💡 Piemērs: Innova Destroyer (12, 5, -1, 3)</h3>
+    <p style="font-size:12px;">Ātrums 12 = ātrs, Planēšana 5 = labs pacēlums, Pagrieziens -1 = mazliet pa labi, Beigu loks 3 = pa kreisi beigās. Pārāk stabils tāluma drivers.</p>
+</div>
+
+
+<h2 class="sub"> Disku tipi</h2>
+<p style="color:#888; margin-bottom:10px;">4 galvenie disku tipi</p>
+
+<div class="type-row tr-dd">
+    <div class="icon"></div>
+    <div>
+        <h3>Tāluma Drivers (ātrums 10-14)</h3>
+        <p>Ātrākie diski, tālāk lido. Vajag stipru roku. Iesācējiem neņemt! Piemēri: Destroyer, Zeus, Ballista Pro.</p>
+    </div>
+</div>
+
+<div class="type-row tr-fd">
+    <div class="icon"></div>
+    <div>
+        <h3>Fairway Drivers (ātrums 6-9)</h3>
+        <p>Labs līdzsvars starp tālumu un precizitāti vidējiem metieniem. Piemēri: Leopard3, River, FD.</p>
+    </div>
+</div>
+
+<div class="type-row tr-mr">
+    <div class="icon"></div>
+    <div>
+        <h3>Midrange (ātrums 4-5)</h3>
+        <p>Visdaudzpusīgākie diski, ar precīzu lidojunmu tuvākiem groziem. Piemēri: Buzzz, Roc3, Truth.</p>
+    </div>
+</div>
+
+<div class="type-row tr-put">
+    <div class="icon"></div>
+    <div>
+        <h3>Putteri (ātrums 1-3)</h3>
+        <p>Lēni un precīzi. Grozā mešanai un īsiem metieniem. Arī labi tehnikas apguvei. Piemēri: Aviar, Wizard, Judge.</p>
+    </div>
+</div>
+
+
+<h2 class="sub"> Padomi iesācējiem</h2>
+<div class="tips">
+    <div class="tip">
+        <h4>➡️ Sāc ar lēniem diskiem</h4>
+        <p>Nepērc ātrus driverus uzreiz. Sāc ar putteri, midrange un fairway. Iemācīsies ātrāk tehniku.</p>
+    </div>
+    <div class="tip">
+        <h4>➡️ Mācies backhand metienu</h4>
+        <p>Tas ir pamats. Apgūsti pirms mēģini forehand metienu. Gluda kustība > liels spēks.</p>
+    </div>
+    <div class="tip">
+        <h4>➡️ Spēlē ar labākiem</h4>
+        <p>Pievienojies spēlēm. Pieredzējuši spēlētāji iemācīs daudz.</p>
+    </div>
+    <div class="tip">
+        <h4>➡️ Trenē grozā mešanu</h4>
+        <p>15 min dienā = daudz labāki rezultāti. Šeit tiek zaudēti punkti.</p>
+    </div>
+    <div class="tip">
+        <h4>➡️ Izproti stabilitāti</h4>
+        <p>Pārāk stabils = pa kreisi, nestabils = pa labi, stabils = taisni. Būvē somu ar dažādiem veidiem.</p>
+    </div>
+    <div class="tip">
+        <h4>➡️ Precizitāte > tālums</h4>
+        <p>200 metru metiens ceļā > 300 metru metiens kokos. Sākumā trāpi, tad tālāk.</p>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} - MR diski{% endblock %}
+{% block content %}
+
+<h1>{{ action }}</h1>
+
+<form method="post" class="crud-form">
+    <div class="form-group">
+        <label for="name">Nosaukums *</label>
+        <input type="text" id="name" name="name" value="{{ manufacturer.name if manufacturer else '' }}" required placeholder="piem., Innova">
+    </div>
+    <div class="form-group">
+        <label for="country">Valsts</label>
+        <input type="text" id="country" name="country" value="{{ manufacturer.country if manufacturer and manufacturer.country else '' }}" placeholder="piem., ASV">
+    </div>
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">{{ action }}</button>
+        <a href="/veikals" class="btn btn-outline">Atcelt</a>
+    </div>
+</form>
+
+{% endblock %}

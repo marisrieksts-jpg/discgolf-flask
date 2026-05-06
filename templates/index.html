@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Sākums - MR diski{% endblock %}
+{% block content %}
+
+
+<div class="hero">
+    <h1>🥏 Prototips ideālam disku golfa veikalam</h1>
+    <p>Šeit vari apskatīt diskus, redzēt trasi un uzzināt disku golfa noteikumus.</p>
+    <div class="hero-btns">
+        <a href="/veikals" class="btn btn-green">🛒 Iepirkties</a>
+        <a href="/trase" class="btn btn-out">📍 Skatīt trasi</a>
+    </div>
+</div>
+
+
+<div class="stats">
+    <div class="stat-box">
+        <div class="num">{{ skaits_diski }}</div>
+        <div class="lbl">🛒 Diski</div>
+    </div>
+    <div class="stat-box">
+        <div class="num">{{ skaits_razotaji }}</div>
+        <div class="lbl">🥏 Ražotāji</div>
+    </div>
+</div>
+
+
+<h2 class="sub">🥏 Populārākie diski</h2>
+<div class="grid">
+    {% for d in top_diski %}
+    <div class="card">
+        <div class="card-head">
+            {% if d.type == "Distance Driver" %}
+                <span class="tag tag-dd">{{ d.type }}</span>
+            {% elif d.type == "Fairway Driver" %}
+                <span class="tag tag-fd">{{ d.type }}</span>
+            {% elif d.type == "Midrange" %}
+                <span class="tag tag-mr">{{ d.type }}</span>
+            {% else %}
+                <span class="tag tag-put">{{ d.type }}</span>
+            {% endif %}
+            <span class="card-price">${{ "%.2f"|format(d.price) }}</span>
+        </div>
+        <div class="card-name">{{ d.name }}</div>
+        <div class="card-mfr">{{ d.manufacturer_name or "—" }}</div>
+        {% if d.speed != None %}
+        <div class="flight">
+            <span>⚡{{ d.speed }}</span>
+            <span>🪶{{ d.glide }}</span>
+            <span>↩️{{ d.turn }}</span>
+            <span>⭕{{ d.fade }}</span>
+        </div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+
+<!-- ražotāji -->
+<h2 class="sub">🥏 Ražotāji</h2>
+<div class="mfr-grid">
+    {% for r in razotaji %}
+    <div class="mfr-card">
+        <div class="mfr-avatar">{{ r.name[0] }}</div>
+        <div class="mfr-name">{{ r.name }}</div>
+        <div class="mfr-country">{{ r.country or "—" }}</div>
+        <span class="mfr-count">{{ r.disc_count }} diski</span>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

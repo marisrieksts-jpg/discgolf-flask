@@ -1,0 +1,407 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background: #e8f0e8;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+a { color: #2d6a2d; }
+
+
+header {
+    background: #2d6a2d;
+    color: white;
+    padding: 10px 20px;
+}
+.header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+}
+.logo small {
+    display: block;
+    font-size: 11px;
+    color: #79d879;
+}
+nav a {
+    color: #79d879;
+    padding: 5px 12px;
+    text-decoration: none;
+    font-size: 14px;
+}
+nav a:hover { color: white; }
+
+
+main {
+    max-width: 1015px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+/* sakukma pogas */
+.btn {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+}
+.btn-green { background: #2d6a2d; color: white; }
+.btn-green:hover { background: #3a8a3a; }
+.btn-out { background: #2d6a2d; color: white; }
+.btn-out:hover { background: #3a8a3a; }
+.btn-red { background: #c0392b; color: white; }
+.btn-red:hover { background: #962d22; }
+.btn-sm { padding: 4px 8px; font-size: 11px; }
+
+/* statistikas box */
+.stats {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+.stat-box {
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 14px;
+    text-align: center;
+    flex: 1;
+}
+.stat-box .num { font-size: 24px; font-weight: bold; color: #2d6a2d; }
+.stat-box .lbl { font-size: 12px; color: #888; }
+
+/* linijas */
+h2.sub {
+    font-size: 18px;
+    border-bottom: 2px solid #c0dcc0;
+    padding-bottom: 4px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+/* disku box */
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.card {
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 12px;
+    width: 220px;
+}
+.card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+.card-name { font-size: 14px; font-weight: bold; }
+.card-mfr { font-size: 11px; color: #888; }
+.card-price { font-size: 16px; font-weight: bold; color: #2d6a2d; }
+.card-desc { font-size: 11px; color: #666; margin: 4px 0; }
+.card-actions {
+    display: flex;
+    gap: 4px;
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid #eee;
+}
+
+/* tipi */
+.tag {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: bold;
+}
+.tag-dd { background: #fde2e2; color: #b33; }
+.tag-fd { background: #fde8d0; color: #a50; }
+.tag-mr { background: #d4f0d4; color: #2a5; }
+.tag-put { background: #d0e0f8; color: #24a; }
+
+/* lidojuma skaitļi */
+.flight { display: flex; gap: 6px; font-size: 11px; color: #555; margin-top: 3px; }
+
+/* ražotāju box */
+.mfr-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.mfr-card {
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 10px;
+    text-align: center;
+    width: 130px;
+}
+.mfr-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #d4f0d4;
+    color: #2d6a2d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 16px;
+    margin: 0 auto 4px;
+}
+.mfr-name { font-weight: bold; font-size: 12px; }
+.mfr-country { font-size: 10px; color: #888; }
+.mfr-count { background: #eee; padding: 1px 6px; border-radius: 6px; font-size: 10px; margin-top: 3px; display: inline-block; }
+
+/* ražotāju logo */
+.mfr-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 14px;
+}
+.mfr-chip {
+    background: #eee;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 3px 8px;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+.mfr-chip b { font-size: 11px; }
+.mfr-chip a, .mfr-chip button {
+    font-size: 11px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+/* lapas augša */
+.page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+.page-head h1 { font-size: 20px; }
+.page-head p { color: #888; font-size: 12px; }
+.page-btns { display: flex; gap: 6px; }
+
+/* filtri */
+.filters {
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 16px;
+}
+.filters form {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.filters input, .filters select {
+    padding: 5px 8px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    font-size: 12px;
+}
+.filters input[type=text] { flex: 1; min-width: 140px; }
+
+/* trases info */
+.course-info {
+    background: #d4f0d4;
+    border: 1px solid #a8d8a8;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    gap: 20px;
+}
+.ci-item { display: flex; align-items: center; gap: 6px; }
+.ci-label { font-size: 11px; color: #666; }
+.ci-val { font-size: 18px; font-weight: bold; color: #2d6a2d; }
+
+/* grozu box */
+.hole-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+.hole-box {
+    background: white;
+    border: 2px solid #a8d8a8;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    width: 120px;
+    cursor: pointer;
+    position: relative;
+}
+.hole-box:hover { border-color: #2d6a2d; }
+.hole-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #2d6a2d;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+    margin: 0 auto 4px;
+}
+.hole-label { font-weight: bold; font-size: 11px; }
+.hole-info { font-size: 10px; color: #666; }
+.hole-acts { position: absolute; top: 2px; right: 2px; }
+.hole-acts a, .hole-acts button { font-size: 10px; background: none; border: none; cursor: pointer; }
+.hole-detail {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #ddd;
+    text-align: left;
+    font-size: 11px;
+}
+.hole-detail .rec {
+    background: #fff8d0;
+    border: 1px solid #e8d888;
+    border-radius: 4px;
+    padding: 6px;
+    margin-top: 4px;
+}
+
+/* tabula */
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th { background: #2d6a2d; color: white; padding: 6px 8px; text-align: left; }
+td { padding: 6px 8px; border-bottom: 1px solid #ddd; }
+tr.total { background: #eee; font-weight: bold; }
+.center { text-align: center; }
+.acts { display: flex; gap: 3px; }
+
+/* noteikumi */
+details { border: 1px solid #ccc; border-radius: 4px; margin-bottom: 4px; background: white; }
+summary { padding: 8px 12px; font-weight: bold; cursor: pointer; background: #f4f4f4; font-size: 13px; }
+details p, details ul { padding: 8px 12px; font-size: 12px; line-height: 1.6; }
+details ul { margin-left: 16px; }
+details li { margin-bottom: 3px; }
+
+/* lidojuma box */
+.flight-cards { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.fc { border-radius: 8px; padding: 12px; width: 220px; border: 1px solid; }
+.fc-speed { background: #fde2e2; border-color: #f8c0c0; }
+.fc-glide { background: #d0e0f8; border-color: #a8c8f0; }
+.fc-turn { background: #fde8d0; border-color: #f0c888; }
+.fc-fade { background: #d4f0d4; border-color: #a8d8a8; }
+.fc h3 { font-size: 14px; margin-bottom: 3px; }
+.fc small { color: #888; }
+.fc p { font-size: 11px; line-height: 1.5; margin: 6px 0; }
+
+/* box */
+.badge { display: inline-block; padding: 1px 5px; border-radius: 6px; font-size: 10px; font-weight: bold; margin: 1px; }
+.bg-g { background: #d4f0d4; color: #2a5; }
+.bg-y { background: #fff8d0; color: #870; }
+.bg-r { background: #fde2e2; color: #b33; }
+.bg-b { background: #d0e0f8; color: #24a; }
+
+/* disku tipu rindas */
+.type-row { display: flex; gap: 10px; padding: 10px; border-radius: 8px; margin-bottom: 8px; border: 1px solid; }
+.tr-dd { background: #fde2e2; border-color: #f8c0c0; }
+.tr-fd { background: #fde8d0; border-color: #f0c888; }
+.tr-mr { background: #d4f0d4; border-color: #a8d8a8; }
+.tr-put { background: #d0e0f8; border-color: #a8c8f0; }
+.type-row .icon { font-size: 22px; }
+.type-row h3 { font-size: 14px; margin-bottom: 3px; }
+.type-row p { font-size: 11px; line-height: 1.5; }
+
+/* padomi */
+.tips { display: flex; flex-wrap: wrap; gap: 8px; }
+.tip { background: #f4f4f0; border: 1px solid #ddd; border-radius: 4px; padding: 10px; width: 270px; }
+.tip h4 { font-size: 12px; margin-bottom: 3px; }
+.tip p { font-size: 10px; color: #666; }
+
+/* formas */
+.form-box {
+    max-width: 500px;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+.fg { margin-bottom: 12px; }
+.fg label { display: block; font-weight: bold; font-size: 11px; margin-bottom: 2px; }
+.fg input, .fg select, .fg textarea {
+    width: 100%;
+    padding: 5px 8px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    font-size: 12px;
+}
+.fg textarea { resize: vertical; }
+.row { display: flex; gap: 10px; }
+.row .fg { flex: 1; }
+.form-btns { display: flex; gap: 8px; margin-top: 14px; }
+
+/* tukšs */
+.empty {
+    text-align: center;
+    padding: 24px;
+    color: #888;
+    border: 2px dashed #ccc;
+    border-radius: 6px;
+}
+
+/* kājene */
+footer {
+    background: #ddd;
+    text-align: center;
+    padding: 10px;
+    font-size: 11px;
+    color: #777;
+}
+
+/* sakuma baneris */
+.hero {
+    background: #2d6a2d;
+    color: white;
+    padding: 28px 24px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+.hero h1 { font-size: 26px; margin-bottom: 8px; }
+.hero p { color: #a8d8a8; margin-bottom: 12px; }
+.hero-btns { display: flex; gap: 8px; }
+
+/* mobilais */
+@media (max-width: 768px) {
+    .stats { flex-direction: column; }
+    .card { width: 100%; }
+    .hole-box { width: 100px; }
+    .row { flex-direction: column; gap: 0; }
+    .fc { width: 100%; }
+    .hero h1 { font-size: 20px; }
+}

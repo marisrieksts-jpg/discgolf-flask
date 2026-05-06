@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} - MR diski{% endblock %}
+{% block content %}
+
+<h1>{{ action }}</h1>
+
+<form method="post" class="crud-form">
+    <div class="form-row form-row-3">
+        <div class="form-group">
+            <label for="hole_number">Grozs # *</label>
+            <input type="number" id="hole_number" name="hole_number" value="{{ hole.hole_number if hole else '' }}" required>
+        </div>
+        <div class="form-group">
+            <label for="par">Par *</label>
+            <select id="par" name="par" required>
+                <option value="2" {% if hole and hole.par == 2 %}selected{% endif %}>Par 2</option>
+                <option value="3" {% if hole and hole.par == 3 %}selected{% endif %}>Par 3</option>
+                <option value="4" {% if hole and hole.par == 4 %}selected{% endif %}>Par 4</option>
+                <option value="5" {% if hole and hole.par == 5 %}selected{% endif %}>Par 5</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="distance">Distance (m) *</label>
+            <input type="number" id="distance" name="distance" value="{{ hole.distance if hole else '' }}" required>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group">
+            <label for="recommended_type">Ieteicamais veids</label>
+            <select id="recommended_type" name="recommended_type">
+                <option value="">— Nav —</option>
+                <option value="Distance Driver" {% if hole and hole.recommended_type == 'Distance Driver' %}selected{% endif %}>Tāluma Drivers</option>
+                <option value="Fairway Driver" {% if hole and hole.recommended_type == 'Fairway Driver' %}selected{% endif %}>Fairway Drivers</option>
+                <option value="Midrange" {% if hole and hole.recommended_type == 'Midrange' %}selected{% endif %}>Midrange</option>
+                <option value="Putter" {% if hole and hole.recommended_type == 'Putter' %}selected{% endif %}>Putteris</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="recommended_disc">Ieteicamais disks</label>
+            <input type="text" id="recommended_disc" name="recommended_disc" value="{{ hole.recommended_disc if hole and hole.recommended_disc else '' }}" placeholder="piem., Destroyer">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="description">Apraksts</label>
+        <textarea id="description" name="description" rows="3">{{ hole.description if hole and hole.description else '' }}</textarea>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">{{ action }}</button>
+        <a href="/trase" class="btn btn-outline">Atcelt</a>
+    </div>
+</form>
+
+{% endblock %}

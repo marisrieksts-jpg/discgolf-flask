@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% block title %}{% if forma %}{{ forma }} - {% endif %}Trase - MR diski{% endblock %}
+{% block content %}
+
+
+{% if forma == 'grozs' %}
+<h1>📝 {{ 'Pievienot grozu' if not grozs else 'Rediģēt grozu' }}</h1>
+<form method="post" class="form-box">
+    <div class="row">
+        <div class="fg">
+            <label>Grozs # *</label>
+            <input type="number" name="hole_number" value="{{ grozs.hole_number if grozs else '' }}" required>
+        </div>
+        <div class="fg">
+            <label>Par *</label>
+            <select name="par" required>
+                <option value="2" {% if grozs and grozs.par == 2 %}selected{% endif %}>Par 2</option>
+                <option value="3" {% if grozs and grozs.par == 3 %}selected{% endif %}>Par 3</option>
+                <option value="4" {% if grozs and grozs.par == 4 %}selected{% endif %}>Par 4</option>
+                <option value="5" {% if grozs and grozs.par == 5 %}selected{% endif %}>Par 5</option>
+            </select>
+        </div>
+        <div class="fg">
+            <label>Distance (m) *</label>
+            <input type="number" name="distance" value="{{ grozs.distance if grozs else '' }}" required>
+        </div>
+    </div>
+    <div class="row">
+        <div class="fg">
+            <label>Ieteicamais tips</label>
+            <select name="recommended_type">
+                <option value="">— nav —</option>
+                <option value="Distance Driver" {% if grozs and grozs.recommended_type == 'Distance Driver' %}selected{% endif %}>Tāluma</option>
+                <option value="Fairway Driver" {% if grozs and grozs.recommended_type == 'Fairway Driver' %}selected{% endif %}>Fairway</option>
+                <option value="Midrange" {% if grozs and grozs.recommended_type == 'Midrange' %}selected{% endif %}>Midrange</option>
+                <option value="Putter" {% if grozs and grozs.recommended_type == 'Putter' %}selected{% endif %}>Putteris</option>
+            </select>
+        </div>
+        <div class="fg">
+            <label>Ieteicamais disks</label>
+            <input type="text" name="recommended_disc" value="{{ grozs.recommended_disc if grozs and grozs.recommended_disc else '' }}" placeholder="piem. Destroyer">
+        </div>
+    </div>
+    <div class="fg">
+        <label>Apraksts</label>
+        <textarea name="description" rows="3">{{ grozs.description if grozs and grozs.description else '' }}</textarea>
+    </div>
+    <div class="form-btns">
+        <button type="submit" class="btn btn-green">Saglabāt</button>
+        <a href="/trase" class="btn btn-out">Atcelt</a>
+    </div>
+</form>
+
+
+{% else %}
+<div class="page-head">
+    <div>
+        <h1>📍 Trase</h1>
+        <p>Apskati trases piemēru un ieteiktos diskus pirmajam metienam</p>
+    </div>
+    <div class="page-btns">
+        <a href="/trase/pievienot" class="btn btn-green">+ Grozs</a>
+    </div>
+</div>
+
+
+<div class="course-info">
+    <div class="ci-item">
+        <span>🌲</span>
+        <div><div class="ci-label">Grozi</div><div class="ci-val">{{ grozi|length }}</div></div>
+    </div>
+    <div class="ci-item">
+        <span>🎯</span>
+        <div><div class="ci-label">Kopā Par</div><div class="ci-val">{{ kopa_par }}</div></div>
+    </div>
+    <div class="ci-item">
+        <span>📏</span>
+        <div><div class="ci-label">Distance</div><div class="ci-val">{{ kopa_dist }}m</div></div>
+    </div>
+</div>
+
+
+<h2 class="sub">Trases plāns</h2>
+<div class="hole-grid">
+    {% for c in grozi %}
+    <div class="hole-box" onclick="paradit({{ c.id }})">
+        <div class="hole-acts">
+            <a href="/trase/rediget/{{ c.id }}" onclick="event.stopPropagation()">✏️</a>
+            <form method="post" action="/trase/dzest/{{ c.id }}" style="display:inline" onsubmit="event.stopPropagation(); return confirm('Dzēst {{ c.hole_number }}. grozu?')">
+                <button type="submit">🗑️</button>
+            </form>
+        </div>
+        <div class="hole-num">{{ c.hole_number }}</div>
+        <div class="hole-label">{{ c.hole_number }}. grozs</div>
+        <div class="hole-info">Par {{ c.par }} | {{ c.distance }}m</div>
+        {% if c.recommended_type %}
+        {% if c.recommended_type == "Distance Driver" %}
+            <span class="tag tag-dd" style="margin-top:3px;">{{ c.recommended_type }}</span>
+        {% elif c.recommended_type == "Fairway Driver" %}
+            <span class="tag tag-fd" style="margin-top:3px;">{{ c.recommended_type }}</span>
+        {% elif c.recommended_type == "Midrange" %}
+            <span class="tag tag-mr" style="margin-top:3px;">{{ c.recommended_type }}</span>
+        {% else %}
+            <span class="tag tag-put" style="margin-top:3px;">{{ c.recommended_type }}</span>
+        {% endif %}
+        {% endif %}
+        
+        <div class="hole-detail" id="h{{ c.id }}" style="display:none">
+            {% if c.description %}
+            <p>{{ c.description }}</p>
+            {% endif %}
+            {% if c.recommended_type or c.recommended_disc %}
+            <div class="rec">
+                <b>💡 Ieteikums</b><br>
+                {% if c.recommended_type %}Tips: <b>{{ c.recommended_type }}</b><br>{% endif %}
+                {% if c.recommended_disc %}Disks: <b style="color:#2d6a2d">{{ c.recommended_disc }}</b>{% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<h2 class="sub">Rezultātu karte</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Nr.</th>
+            <th>Par</th>
+            <th>Distance</th>
+            <th>Tips</th>
+            <th>Disks</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in grozi %}
+        <tr>
+            <td><b>{{ c.hole_number }}</b></td>
+            <td class="center">{{ c.par }}</td>
+            <td class="center">{{ c.distance }}m</td>
+            <td>{{ c.recommended_type or "—" }}</td>
+            <td>{{ c.recommended_disc or "—" }}</td>
+            <td class="acts">
+                <a href="/trase/rediget/{{ c.id }}" class="btn btn-out btn-sm">✏️</a>
+                <form method="post" action="/trase/dzest/{{ c.id }}" style="display:inline" onsubmit="return confirm('Dzēst?')">
+                    <button type="submit" class="btn btn-red btn-sm">🗑️</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+        <tr class="total">
+            <td><b>Kopā</b></td>
+            <td class="center"><b>{{ kopa_par }}</b></td>
+            <td class="center"><b>{{ kopa_dist }}m</b></td>
+            <td colspan="3"></td>
+        </tr>
+    </tbody>
+</table>
+
+<script>
+
+function paradit(id) {
+    var el = document.getElementById("h" + id);
+    if (el) {
+        if (el.style.display == "none") {
+            el.style.display = "block";
+        } else {
+            el.style.display = "none";
+        }
+    }
+}
+</script>
+
+{% endif %}
+
+{% endblock %}

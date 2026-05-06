@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} - DiscGolf LV{% endblock %}
+{% block content %}
+
+<h1>{{ action }}</h1>
+
+<form method="post" class="crud-form">
+    <div class="form-row">
+        <div class="form-group">
+            <label for="name">Nosaukums *</label>
+            <input type="text" id="name" name="name" value="{{ product.name if product else '' }}" required placeholder="piem., Destroyer">
+        </div>
+        <div class="form-group">
+            <label for="type">Tips *</label>
+            <select id="type" name="type" required>
+                <option value="Distance Driver" {% if product and product.type == 'Distance Driver' %}selected{% endif %}>Tāluma Drivers</option>
+                <option value="Fairway Driver" {% if product and product.type == 'Fairway Driver' %}selected{% endif %}>Fairway Drivers</option>
+                <option value="Midrange" {% if product and product.type == 'Midrange' %}selected{% endif %}>Midrange</option>
+                <option value="Putter" {% if product and product.type == 'Putter' %}selected{% endif %}>Putteris</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="manufacturer_id">Ražotājs</label>
+        <select id="manufacturer_id" name="manufacturer_id">
+            <option value="">— Bez ražotāja —</option>
+            {% for mfr in manufacturers %}
+            <option value="{{ mfr.id }}" {% if product and product.manufacturer_id = mfr.id %}selected{% endif %}>{{ mfr.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-row form-row-4">
+        <div class="form-group">
+            <label for="speed">⚡ Ātrums</label>
+            <input type="number" id="speed" name="speed" value="{{ product.speed if product and product.speed else '' }}" placeholder="1-14">
+        </div>
+        <div class="form-group">
+            <label for="glide">🪶 Planēšana</label>
+            <input type="number" id="glide" name="glide" value="{{ product.glide if product and product.glide else '' }}" placeholder="1-7">
+        </div>
+        <div class="form-group">
+            <label for="turn">↩️ Pagrieziens</label>
+            <input type="number" id="turn" name="turn" value="{{ product.turn if product and product.turn != None else '' }}" placeholder="-5 to 1">
+        </div>
+        <div class="form-group">
+            <label for="fade">⭕ Beigu loks</label>
+            <input type="number" id="fade" name="fade" value="{{ product.fade if product and product.fade != None else '' }}" placeholder="0-6">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="price">Cena ($) *</label>
+        <input type="number" step="0.01" id="price" name="price" value="{{ product.price if product else '' }}" required placeholder="19.99">
+    </div>
+
+    <div class="form-group">
+        <label for="description">Apraksts</label>
+        <textarea id="description" name="description" rows="3" placeholder="Apraksti disku...">{{ product.description if product and product.description else '' }}</textarea>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">{{ action }}</button>
+        <a href="/veikals" class="btn btn-outline">Atcelt</a>
+    </div>
+</form>
+
+{% endblock %}
